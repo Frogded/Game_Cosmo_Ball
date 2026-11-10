@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bn06pxb8w3gjm"]
+
+[ext_resource type="Script" uid="uid://crfwwag56lac6" path="res://Scenes/Menu/Chapters/chapter_card.gd" id="1_5enof"]
+[ext_resource type="FontFile" uid="uid://dt61o1l5a6l11" path="res://Fonts/Classic-Console-Neue-Regular.ttf" id="2_y5e0q"]
+[ext_resource type="Texture2D" uid="uid://ix48xxmwjp5w" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play1.png" id="3_vjwxg"]
+[ext_resource type="Texture2D" uid="uid://pt58rti6274c" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play2.png" id="4_x74v6"]
+[ext_resource type="Texture2D" uid="uid://piwkiyiw01bf" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play3.png" id="5_22a2m"]
+[ext_resource type="Texture2D" uid="uid://dqfjiaim05h82" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play4.png" id="6_2gu4n"]
+[ext_resource type="Texture2D" uid="uid://bqkrhrlvfvifn" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play5.png" id="7_snnsu"]
+[ext_resource type="Texture2D" uid="uid://q3nww6nnv5ky" path="res://SpriteBackGrounds/Menu/Buttons/Button_Start_Chapter/Play6.png" id="8_4t4aq"]
+[ext_resource type="Texture2D" uid="uid://cokou1gba3flp" path="res://Scenes/Menu/Chapters/BackGrounds/Locked.png" id="9_vjwxg"]
+
+[sub_resource type="Animation" id="Animation_immwk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_vjwxg")]
+}
+
+[sub_resource type="Animation" id="Animation_vjwxg"]
+resource_name = "normal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_vjwxg")]
+}
+
+[sub_resource type="Animation" id="Animation_q6m17"]
+resource_name = "pressed"
+length = 0.23329999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2, 0.23333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_vjwxg"), ExtResource("4_x74v6"), ExtResource("5_22a2m"), ExtResource("6_2gu4n"), ExtResource("7_snnsu"), ExtResource("8_4t4aq"), ExtResource("5_22a2m"), ExtResource("3_vjwxg")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6t6sl"]
+_data = {
+&"RESET": SubResource("Animation_immwk"),
+&"normal": SubResource("Animation_vjwxg"),
+&"pressed": SubResource("Animation_q6m17")
+}
+
+[node name="ChapterCard" type="PanelContainer" unique_id=840975978 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_5enof")
+animation_player = NodePath("VBoxContainer/SelectButton/AnimationPlayer")
+
+[node name="ChapterImage" type="TextureRect" parent="." unique_id=1351065419]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1924952721]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1932684258]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_y5e0q")
+theme_override_font_sizes/font_size = 32
+
+[node name="StarsLabel" type="Label" parent="VBoxContainer" unique_id=1130185582]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 0.36078432, 1)
+theme_override_fonts/font = ExtResource("2_y5e0q")
+
+[node name="SelectButton" type="Button" parent="VBoxContainer" unique_id=997335226]
+layout_mode = 2
+size_flags_horizontal = 8
+icon = ExtResource("3_vjwxg")
+flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/SelectButton" unique_id=1253536175]
+libraries/ = SubResource("AnimationLibrary_6t6sl")
+
+[node name="LockOverlay" type="TextureRect" parent="." unique_id=440712086]
+layout_mode = 2
+texture = ExtResource("9_vjwxg")

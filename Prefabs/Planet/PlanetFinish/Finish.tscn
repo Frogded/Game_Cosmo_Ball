@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cjo6wr3rklky4"]
+
+[ext_resource type="Texture2D" uid="uid://ddgiuul87h2aj" path="res://Planet Texture/Planet5.png" id="1_qji6r"]
+[ext_resource type="Script" uid="uid://blxtj1rmp62aw" path="res://Prefabs/Planet/PlanetFinish/finish_planet.gd" id="1_ul33q"]
+[ext_resource type="PackedScene" uid="uid://dqiiqutbn5qde" path="res://Prefabs/Planet/PlanetFinish/Debris/planet_debris.tscn" id="2_hrdty"]
+[ext_resource type="Script" uid="uid://ch08l7603rerk" path="res://Prefabs/Planet/GravityVisual.gd" id="2_kd2io"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_khhxn"]
+radius = 66.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qsuaf"]
+radius = 2.1789691
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q6r6c"]
+radius = 33.336826
+
+[node name="Planet" type="StaticBody2D" unique_id=917749553 groups=["planets"]]
+scale = Vector2(190.89, 190.89)
+script = ExtResource("1_ul33q")
+debris_scene = ExtResource("2_hrdty")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=966192458]
+position = Vector2(0.7595997, 1.3777568)
+scale = Vector2(0.030328292, 0.030967977)
+texture = ExtResource("1_qji6r")
+
+[node name="GravityArea" type="Area2D" parent="." unique_id=60145748]
+gravity_space_override = 3
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+gravity = 1500.0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityArea" unique_id=952831194]
+shape = SubResource("CircleShape2D_khhxn")
+metadata/_edit_lock_ = true
+
+[node name="GravityVisual" type="Node2D" parent="GravityArea" unique_id=800586194]
+script = ExtResource("2_kd2io")
+
+[node name="WinArea" type="Area2D" parent="." unique_id=232413705]
+position = Vector2(-33.254753, 0.08381791)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinArea" unique_id=74873279]
+shape = SubResource("CircleShape2D_qsuaf")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1862003410]
+shape = SubResource("CircleShape2D_q6r6c")

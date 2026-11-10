@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c3ggmrx5s58l"]
+
+[ext_resource type="Script" uid="uid://bddokmgngnfq3" path="res://Prefabs/Ball/Scripts/ball_control.gd" id="1_drpfa"]
+[ext_resource type="Texture2D" uid="uid://b24h5f30tcumq" path="res://Planet Texture/Moon.png" id="2_0so5o"]
+[ext_resource type="PackedScene" uid="uid://b64i2smcrqra1" path="res://Prefabs/Timer/timer.tscn" id="2_ejt6a"]
+[ext_resource type="Script" uid="uid://ex4vq5n3rc34" path="res://Prefabs/Ball/Scripts/TrajectoryLine.gd" id="3_0so5o"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_88cmo"]
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
+radius = 20.024984
+
+[node name="Ball" type="RigidBody2D" unique_id=392242035]
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_88cmo")
+continuous_cd = 2
+linear_damp_mode = 1
+linear_damp = 0.4
+script = ExtResource("1_drpfa")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=324052042]
+
+[node name="Timer" parent="CanvasLayer" unique_id=1818318028 instance=ExtResource("2_ejt6a")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=702233785]
+position = Vector2(-1.5000012, -0.50000125)
+scale = Vector2(0.859375, 0.890625)
+texture = ExtResource("2_0so5o")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485286928]
+shape = SubResource("CircleShape2D_s1fef")
+metadata/_edit_lock_ = true
+
+[node name="TrajectoryLine" type="Node2D" parent="." unique_id=2027107461]
+z_index = 10
+script = ExtResource("3_0so5o")
+planet_bounce_restitution = 0.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1184026818]

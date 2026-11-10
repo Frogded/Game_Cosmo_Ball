@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://duosw0ldteq8s"]
+
+[ext_resource type="PackedScene" uid="uid://c3ggmrx5s58l" path="res://Prefabs/Ball/ball.tscn" id="1_0e48y"]
+[ext_resource type="PackedScene" uid="uid://c1ielauffxam4" path="res://Prefabs/Wall/wall.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://85gy7d6ie2r7" path="res://Prefabs/Planet/PlanetStart/Earth.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://c8o4e8beku6qd" path="res://Prefabs/Planet/PlanetGravity/PlanetNormal.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://cjo6wr3rklky4" path="res://Prefabs/Planet/PlanetFinish/Finish.tscn" id="5_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://6qk2phcgn7c8" path="res://Scenes/Menu_Finish_Level/level_results.tscn" id="6_023hn"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ejt6a"]
+
+[node name="Node2D" type="Node2D" unique_id=1096736968]
+
+[node name="Ball" parent="." unique_id=392242035 instance=ExtResource("1_0e48y")]
+position = Vector2(1657, 482)
+gravity_scale = 2.0
+
+[node name="Wall" parent="." unique_id=1810074343 instance=ExtResource("2_epypp")]
+position = Vector2(-1385, -5322)
+scale = Vector2(-8011.968, 277.78815)
+
+[node name="Wall3" parent="." unique_id=483897154 instance=ExtResource("2_epypp")]
+position = Vector2(-2068.9998, 1147.0001)
+rotation = 1.5681924
+scale = Vector2(3002.1787, 120.99155)
+
+[node name="Earth" parent="." unique_id=917749553 instance=ExtResource("3_epypp")]
+position = Vector2(1385.9999, 409)
+scale = Vector2(7, 7)
+physics_material_override = SubResource("PhysicsMaterial_ejt6a")
+
+[node name="Wall4" parent="." unique_id=1031690413 instance=ExtResource("2_epypp")]
+position = Vector2(77611, 2998.9995)
+rotation = 1.5681924
+scale = Vector2(3002.1787, 120.99155)
+
+[node name="Wall2" parent="." unique_id=1908542902 instance=ExtResource("2_epypp")]
+position = Vector2(39914.996, 18370)
+scale = Vector2(-8011.968, 277.78815)
+
+[node name="Planet" parent="." unique_id=291939657 instance=ExtResource("4_0hol4")]
+position = Vector2(4168.9995, 380)
+gravity_strength = 3500.0
+
+[node name="Planet2" parent="." unique_id=1281696454 instance=ExtResource("5_q6r6c")]
+position = Vector2(7071, 462.99988)
+rotation = -3.5866516
+scale = Vector2(10, 10)
+results_menu_scene = ExtResource("6_023hn")
+
+[node name="LevelOverviewCamera" type="Camera2D" parent="." unique_id=1903483334]
+position = Vector2(4170.0005, 380.99997)
+scale = Vector2(2.8393426, -0.32151973)
+zoom = Vector2(0.145, 0.145)

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bpm5jm1xra6mu"]
+
+[ext_resource type="Script" uid="uid://dqhnpmmqwfspe" path="res://Scenes/Levels/level_button.gd" id="1_ic566"]
+[ext_resource type="Texture2D" uid="uid://mcfvsvyf3v6" path="res://SpriteBackGrounds/Levels/1/1.png" id="2_lv2lv"]
+[ext_resource type="Texture2D" uid="uid://bxe74nc5wrexj" path="res://SpriteBackGrounds/Levels/2/2.png" id="3_lv2lv"]
+[ext_resource type="Texture2D" uid="uid://7bbtolkivfj5" path="res://SpriteBackGrounds/Levels/2/3.png" id="4_b01fr"]
+[ext_resource type="Texture2D" uid="uid://nul3iwxgjpkc" path="res://SpriteBackGrounds/Levels/2/4.png" id="5_bggyv"]
+[ext_resource type="Texture2D" uid="uid://bcnrpxoamvtqw" path="res://icon.svg" id="6_07yv7"]
+[ext_resource type="Texture2D" uid="uid://damfw24p34vwg" path="res://SpriteBackGrounds/Levels/2/5.png" id="6_yxump"]
+
+[sub_resource type="Animation" id="Animation_u7xsy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_lv2lv")]
+}
+
+[sub_resource type="Animation" id="Animation_mgj7t"]
+resource_name = "normal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_lv2lv")]
+}
+
+[sub_resource type="Animation" id="Animation_pglf2"]
+resource_name = "pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_lv2lv"), ExtResource("4_b01fr"), ExtResource("5_bggyv"), ExtResource("6_yxump"), ExtResource("5_bggyv"), ExtResource("4_b01fr"), ExtResource("3_lv2lv")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s6bhe"]
+_data = {
+&"RESET": SubResource("Animation_u7xsy"),
+&"normal": SubResource("Animation_mgj7t"),
+&"pressed": SubResource("Animation_pglf2")
+}
+
+[node name="LevelButton" type="PanelContainer" unique_id=324722708]
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.15300001
+offset_right = 0.5759964
+offset_bottom = -0.14400482
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ic566")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2136062404]
+layout_mode = 2
+
+[node name="SelectButton" type="Button" parent="VBoxContainer" unique_id=1159271246]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("2_lv2lv")
+flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/SelectButton" unique_id=170486305]
+libraries/ = SubResource("AnimationLibrary_s6bhe")
+
+[node name="StarsLabel" type="Label" parent="VBoxContainer" unique_id=1555171973]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="LockOverlay" type="TextureRect" parent="." unique_id=591137969]
+visible = false
+layout_mode = 2
+texture = ExtResource("6_07yv7")
+stretch_mode = 5

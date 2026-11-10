@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://jmj3asgdm330"]
+
+[ext_resource type="PackedScene" uid="uid://bjc5jid1mge7f" path="res://Scenes/Menu/main_menu.tscn" id="1_lixft"]
+[ext_resource type="Script" uid="uid://ci22etawqosq8" path="res://Scenes/Main/change_scene_to_file.gd" id="1_qw60k"]
+[ext_resource type="PackedScene" uid="uid://cewrtmlhrh13t" path="res://Scenes/Chapters/level_select.tscn" id="2_qw60k"]
+
+[node name="Main" type="Control" unique_id=540789435]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qw60k")
+
+[node name="MainMenu" parent="." unique_id=734195412 instance=ExtResource("1_lixft")]
+layout_mode = 1
+
+[node name="level_select_1" parent="." unique_id=241335298 instance=ExtResource("2_qw60k")]
+layout_mode = 1
+offset_top = 1595.0
+offset_bottom = 1595.0

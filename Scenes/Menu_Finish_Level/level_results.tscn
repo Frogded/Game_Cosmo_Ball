@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://6qk2phcgn7c8"]
+
+[ext_resource type="Script" uid="uid://dpcjs766r6h6x" path="res://Scenes/Menu_Finish_Level/Menu_Finish_Level.gd" id="1_avr2m"]
+[ext_resource type="FontFile" uid="uid://dt61o1l5a6l11" path="res://Fonts/Classic-Console-Neue-Regular.ttf" id="1_bkdk3"]
+[ext_resource type="Script" uid="uid://b7ixgc4pjlps8" path="res://SpriteBackGrounds/Menu/Text/rainbow_wave_effect.gd" id="2_avr2m"]
+[ext_resource type="Texture2D" uid="uid://ddyl2rcfbo3r6" path="res://SpriteBackGrounds/Menu/Buttons/Button_Exit_Menu/Exit4.png" id="3_8c0ju"]
+[ext_resource type="Texture2D" uid="uid://bkmwa7xh2gp0d" path="res://SpriteBackGrounds/Menu/Buttons/Button_Exit_Menu/Exit3.png" id="4_4nq1r"]
+[ext_resource type="Texture2D" uid="uid://b53qv2lp3vm4l" path="res://SpriteBackGrounds/Menu/Buttons/Button_Exit_Menu/Exit2.png" id="5_4i4is"]
+
+[sub_resource type="RichTextEffect" id="RichTextEffect_wb4oo"]
+script = ExtResource("2_avr2m")
+metadata/_custom_type_script = "uid://b7ixgc4pjlps8"
+
+[node name="Control" type="CanvasLayer" unique_id=1726306217]
+
+[node name="Control" type="Control" parent="." unique_id=1559624010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_avr2m")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1517531199]
+layout_mode = 0
+offset_left = 376.0
+offset_right = 776.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+color = Color(0, 0, 0, 0.32941177)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1429585882]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_right = 200.0
+offset_bottom = 648.0
+grow_horizontal = 2
+theme_override_constants/separation = 70
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/VBoxContainer" unique_id=658715551]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(-0.005, 19.195)
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/VBoxContainer" unique_id=228867849]
+custom_minimum_size = Vector2(327.445, 265.885)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/normal_font = ExtResource("1_bkdk3")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "
+[rainbow_wave freq=-3.1 height=5 speed=-0.5]Уровень пройден[/rainbow_wave]"
+horizontal_alignment = 1
+custom_effects = [SubResource("RichTextEffect_wb4oo")]
+
+[node name="Label" type="Label" parent="Control/VBoxContainer" unique_id=352520182]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1105099896]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=439781383]
+layout_mode = 2
+icon = ExtResource("3_8c0ju")
+flat = true
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=873875901]
+layout_mode = 2
+icon = ExtResource("4_4nq1r")
+flat = true
+
+[node name="Button3" type="Button" parent="Control/VBoxContainer/HBoxContainer" unique_id=207575511]
+layout_mode = 2
+icon = ExtResource("5_4i4is")
+flat = true

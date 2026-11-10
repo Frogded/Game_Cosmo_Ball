@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dqiiqutbn5qde"]
+
+[ext_resource type="Texture2D" uid="uid://wbl2h2vd5kx8" path="res://Prefabs/Planet/PlanetFinish/Debris/Debris.png" id="1_8lngf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
+
+[node name="planet_debris" type="RigidBody2D" unique_id=182441773]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=510496518]
+scale = Vector2(2.298368, 2.298368)
+texture = ExtResource("1_8lngf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1209684567]
+scale = Vector2(25.86295, 25.86295)
+shape = SubResource("CircleShape2D_s1fef")

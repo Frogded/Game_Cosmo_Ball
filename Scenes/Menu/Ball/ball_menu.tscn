@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b7e1sih1xh5eo"]
+
+[ext_resource type="Script" uid="uid://wdm7lj7vmkds" path="res://Scenes/Menu/Ball/menu_ball.gd" id="1_m5dlm"]
+[ext_resource type="Texture2D" uid="uid://b24h5f30tcumq" path="res://Planet Texture/Moon.png" id="2_c4tq4"]
+[ext_resource type="Script" uid="uid://ex4vq5n3rc34" path="res://Prefabs/Ball/Scripts/TrajectoryLine.gd" id="3_n6jfh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_88cmo"]
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
+radius = 20.024984
+
+[node name="Ball" type="RigidBody2D" unique_id=392242035]
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_88cmo")
+continuous_cd = 2
+linear_damp_mode = 1
+linear_damp = 0.2
+script = ExtResource("1_m5dlm")
+min_speed = 600.0
+max_speed = 1000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=702233785]
+position = Vector2(-0.43, 0)
+scale = Vector2(0.2671875, 0.28125)
+texture = ExtResource("2_c4tq4")
+
+[node name="TrajectoryLine" type="Node2D" parent="." unique_id=2027107461]
+z_index = 10
+scale = Vector2(0.3, 0.311)
+script = ExtResource("3_n6jfh")
+planet_bounce_restitution = 0.0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485286928]
+scale = Vector2(0.3, 0.311)
+shape = SubResource("CircleShape2D_s1fef")
+metadata/_edit_lock_ = true

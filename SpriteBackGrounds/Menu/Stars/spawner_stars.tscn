@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dd2qqekwvhop7"]
+
+[ext_resource type="Script" uid="uid://h01y8f16f00v" path="res://SpriteBackGrounds/Menu/Stars/star_spawner.gd" id="1_5q8m8"]
+
+[node name="SpawnerStars" type="Node2D" unique_id=866234434]
+script = ExtResource("1_5q8m8")

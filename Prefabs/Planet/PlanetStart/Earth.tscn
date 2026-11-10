@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://85gy7d6ie2r7"]
+
+[ext_resource type="Texture2D" uid="uid://31upe6yu2the" path="res://Planet Texture/Earth.png" id="1_pc48p"]
+[ext_resource type="Script" uid="uid://ch08l7603rerk" path="res://Prefabs/Planet/GravityVisual.gd" id="2_pc48p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s1fef"]
+radius = 33.48549
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_khhxn"]
+radius = 66.0
+
+[node name="Planet" type="StaticBody2D" unique_id=917749553 groups=["planets"]]
+scale = Vector2(190.89, 190.89)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=966192458]
+position = Vector2(-0.45576388, -2.9205246)
+scale = Vector2(0.019023247, 0.019424485)
+texture = ExtResource("1_pc48p")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1155877975]
+shape = SubResource("CircleShape2D_s1fef")
+metadata/_edit_lock_ = true
+
+[node name="GravityArea" type="Area2D" parent="." unique_id=60145748]
+gravity_space_override = 3
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GravityArea" unique_id=952831194]
+shape = SubResource("CircleShape2D_khhxn")
+metadata/_edit_lock_ = true
+
+[node name="GravityVisual" type="Node2D" parent="GravityArea" unique_id=800586194]
+script = ExtResource("2_pc48p")

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://5hottgbud83a"]
+
+[ext_resource type="Texture2D" uid="uid://cyntiii2ggdvb" path="res://Effects/Fire Effect and Bullet 16x16.png" id="1_ft456"]
+[ext_resource type="Script" uid="uid://cuqstrcr7j463" path="res://SpriteBackGrounds/Menu/Stars/Star.gd" id="2_3m4mc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btwdk"]
+atlas = ExtResource("1_ft456")
+region = Rect2(448, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dd87"]
+atlas = ExtResource("1_ft456")
+region = Rect2(432, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyf5o"]
+atlas = ExtResource("1_ft456")
+region = Rect2(416, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btwdk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dd87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyf5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dd87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btwdk")
+}],
+"loop": 0,
+"name": &"fade",
+"speed": 5.0
+}]
+
+[node name="Star_1" type="AnimatedSprite2D" unique_id=416811438]
+scale = Vector2(1.625, 1.5937501)
+sprite_frames = SubResource("SpriteFrames_s1fef")
+animation = &"fade"
+script = ExtResource("2_3m4mc")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

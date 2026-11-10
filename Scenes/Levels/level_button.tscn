@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://2c34sn3hvac7"]
+
+[ext_resource type="Script" uid="uid://dqhnpmmqwfspe" path="res://Scenes/Levels/level_button.gd" id="1_jjqrj"]
+[ext_resource type="Texture2D" uid="uid://mcfvsvyf3v6" path="res://SpriteBackGrounds/Levels/1/1.png" id="1_ljrfw"]
+[ext_resource type="Texture2D" uid="uid://bcnrpxoamvtqw" path="res://icon.svg" id="1_uyspr"]
+[ext_resource type="Texture2D" uid="uid://7dm53njahl75" path="res://SpriteBackGrounds/Levels/1/2.png" id="2_rkcew"]
+[ext_resource type="Texture2D" uid="uid://d0uh3xnipelnj" path="res://SpriteBackGrounds/Levels/1/3.png" id="3_jjqrj"]
+[ext_resource type="Texture2D" uid="uid://bjviaxn8nhp0c" path="res://SpriteBackGrounds/Levels/1/4.png" id="4_7ges0"]
+
+[sub_resource type="Animation" id="Animation_u7xsy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_ljrfw")]
+}
+
+[sub_resource type="Animation" id="Animation_mgj7t"]
+resource_name = "normal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_ljrfw")]
+}
+
+[sub_resource type="Animation" id="Animation_pglf2"]
+resource_name = "pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:icon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("1_ljrfw"), ExtResource("2_rkcew"), ExtResource("3_jjqrj"), ExtResource("4_7ges0"), ExtResource("3_jjqrj"), ExtResource("2_rkcew"), ExtResource("1_ljrfw")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s6bhe"]
+_data = {
+&"RESET": SubResource("Animation_u7xsy"),
+&"normal": SubResource("Animation_mgj7t"),
+&"pressed": SubResource("Animation_pglf2")
+}
+
+[node name="LevelButton" type="PanelContainer" unique_id=324722708]
+anchors_preset = -1
+anchor_right = 0.062000003
+anchor_bottom = 0.15300001
+offset_right = 0.5759964
+offset_bottom = -0.14400482
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjqrj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2136062404]
+layout_mode = 2
+
+[node name="SelectButton" type="Button" parent="VBoxContainer" unique_id=1159271246]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+icon = ExtResource("1_ljrfw")
+flat = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/SelectButton" unique_id=170486305]
+libraries/ = SubResource("AnimationLibrary_s6bhe")
+
+[node name="StarsLabel" type="Label" parent="VBoxContainer" unique_id=1555171973]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="LockOverlay" type="TextureRect" parent="." unique_id=591137969]
+visible = false
+layout_mode = 2
+texture = ExtResource("1_uyspr")
+stretch_mode = 5

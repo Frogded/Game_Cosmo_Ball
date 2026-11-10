@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b64i2smcrqra1"]
+
+[ext_resource type="Script" uid="uid://djv7v1xxmtxvq" path="res://Prefabs/Timer/Timer.gd" id="1_6w7ms"]
+
+[node name="Timer" type="Control" unique_id=1818318028]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
+script = ExtResource("1_6w7ms")
+
+[node name="Timerlabel" type="Label" parent="." unique_id=770386313]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
